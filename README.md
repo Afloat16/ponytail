@@ -196,6 +196,12 @@ Commands need a skill-capable host (Claude Code, Codex, Devin CLI, OpenCode, Gem
 
 ## FAQ
 
+**Does the codebase map recognize TypeScript module files?**
+Yes. The optional SessionStart map reads exports from `.ts`, `.tsx`, `.mts` and `.cts` source files. Declaration files and test files stay excluded, including `.d.mts`, `.d.cts`, `.test.mts` and `.spec.cts`.
+
+**Does a Ruby file with many blank lines slow the codebase map?**
+Ruby declaration scans keep indentation on its current line. They do not retry the remaining blank-line suffix at every newline; the map and Band retain their existing declaration matching and scan limits.
+
 **Does it need a config file?**
 No. An optional `~/.config/ponytail/config.json` or `PONYTAIL_DEFAULT_MODE` env var can set the default level, but nothing is required.
 
